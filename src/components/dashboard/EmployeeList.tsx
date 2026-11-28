@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { Employee } from "@/types/user";
+import EmployeeModal from "./EmployeeModal";
 
 interface EmployeeListProps {
   employees: Employee[];
@@ -14,6 +15,9 @@ function EmployeeList({ employees }: EmployeeListProps) {
     "all",
   );
   const [currentPage, setCurrentPage] = useState(1);
+  const [selectedEmployee, setSelectedEmployee] = useState<Employee | null>(
+    null,
+  );
 
   // Search
   const filteredEmployees = employees.filter((employee) => {
@@ -78,9 +82,7 @@ function EmployeeList({ employees }: EmployeeListProps) {
         <select
           value={role}
           onChange={(e) => {
-            setRole(
-              e.target.value as "all" | "admin" | "manager" | "employee",
-            );
+            setRole(e.target.value as "all" | "admin" | "manager" | "employee");
             setCurrentPage(1);
           }}
           className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm"
@@ -109,15 +111,14 @@ function EmployeeList({ employees }: EmployeeListProps) {
               {currentEmployees.map((employee) => (
                 <tr
                   key={employee.id}
-                  className="hover:bg-gray-50 transition-colors"
+                  onClick={() => setSelectedEmployee(employee)}
+                  className="cursor-pointer hover:bg-gray-50 transition-colors"
                 >
                   <td className="px-4 py-4 font-medium text-gray-900">
                     {employee.name}
                   </td>
 
-                  <td className="px-4 py-4 text-gray-600">
-                    {employee.email}
-                  </td>
+                  <td className="px-4 py-4 text-gray-600">{employee.email}</td>
 
                   <td className="px-4 py-4">
                     <span
@@ -133,9 +134,7 @@ function EmployeeList({ employees }: EmployeeListProps) {
                     </span>
                   </td>
 
-                  <td className="px-4 py-4 text-gray-500">
-                    #{employee.id}
-                  </td>
+                  <td className="px-4 py-4 text-gray-500">#{employee.id}</td>
                 </tr>
               ))}
             </tbody>
@@ -171,6 +170,12 @@ function EmployeeList({ employees }: EmployeeListProps) {
           </button>
         </div>
       </div>
+      {selectedEmployee && (
+        <EmployeeModal
+          employee={selectedEmployee}
+          onClose={() => setSelectedEmployee(null)}
+        />
+      )}
     </div>
   );
 }
