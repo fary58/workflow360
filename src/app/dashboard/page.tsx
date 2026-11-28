@@ -1,9 +1,13 @@
+"use client";
+
+import { useState } from "react";
 import Sidebar from "@/components/dashboard/Sidebar";
 import UserProfile from "@/components/dashboard/UserProfile";
 import EmployeeList from "@/components/dashboard/EmployeeList";
 import StatCard from "@/components/dashboard/StatCard";
 import StatsOverview from "@/components/dashboard/StatsOverview";
-import type { User, Employee, StatCard } from "@/types/user";
+import AddEmployee from "@/components/dashboard/AddEmployee";
+import type { User, Employee, StatCard as StatCardType } from "@/types/user";
 
 const newUser: User = {
   id: 1,
@@ -12,8 +16,8 @@ const newUser: User = {
   role: "Manager",
 };
 
-const employees: Employee[] = [
-  { id: 1, name: "Farrukh", role: "Manager", email: "Farrukhgmail.com" },
+const initialEmployees: Employee[] = [
+  { id: 1, name: "Farrukh", role: "Manager", email: "farrukh@gmail.com" },
   { id: 2, name: "Ahmed", role: "Employee", email: "Ahmed@gmail.com" },
   { id: 3, name: "John", role: "Admin", email: "john@gmail.com" },
   { id: 4, name: "Ali", role: "Employee", email: "ali@gmail.com" },
@@ -23,7 +27,7 @@ const employees: Employee[] = [
   { id: 8, name: "Eden", role: "Admin", email: "david@gmail.com" },
 ];
 
-const cards: StatCard[] = [
+const cards: StatCardType[] = [
   {
     title: "Total Employees",
     value: 125,
@@ -46,25 +50,53 @@ const cards: StatCard[] = [
   },
 ];
 
-const card: StatCard = {
+const card: StatCardType = {
   title: "Single Card",
   value: 1,
   description: "Here is the description",
 };
 
 export default function DashboardPage() {
+  const [employeeList, setEmployeeList] =
+    useState<Employee[]>(initialEmployees);
+  const [isAddOpen, setIsAddOpen] = useState(false);
+
+  const handleAddEmployee = ({ name, email }: Employee) => {
+    console.log(name);
+  };
+
   return (
     <div className="flex min-h-screen bg-slate-50">
       <Sidebar />
       <main className="flex-1 p-8 space-y-8">
-        <h1 className="text-3xl font-bold text-slate-900">Dashboard</h1>
-        <p className="mt-2 text-slate-500">
-          Welcome to WorkFlow360. Here's your overview.
-        </p>
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-3xl font-bold text-slate-900">Dashboard</h1>
+            <p className="mt-2 text-slate-500">
+              Welcome to WorkFlow360. Here's your overview.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setIsAddOpen(true)}
+            className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+          >
+            Add Employee
+          </button>
+        </div>
+
         <UserProfile user={newUser} />
         <StatCard card={card} />
-        <EmployeeList employees={employees} />
+        <EmployeeList employees={employeeList} />
         <StatsOverview cards={cards} />
+
+        {isAddOpen && (
+          <AddEmployee
+            onClose={() => setIsAddOpen(false)}
+            onAdd={handleAddEmployee}
+          />
+        )}
       </main>
     </div>
   );
