@@ -6,9 +6,10 @@ import EmployeeModal from "./EmployeeModal";
 
 interface EmployeeListProps {
   employees: Employee[];
+  onUpdate: (updated: Employee) => void;
 }
 
-function EmployeeList({ employees }: EmployeeListProps) {
+function EmployeeList({ employees,onUpdate, }: EmployeeListProps) {
   const [search, setSearch] = useState("");
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
   const [role, setRole] = useState<"all" | "admin" | "manager" | "employee">(
@@ -51,6 +52,10 @@ function EmployeeList({ employees }: EmployeeListProps) {
   const firstIndex = lastIndex - employeesPerPage;
 
   const currentEmployees = sortedEmployees.slice(firstIndex, lastIndex);
+
+const handleEditEmployee = (updated: Employee) => {
+  onUpdate(updated);
+};
 
   return (
     <div className="w-full space-y-4">
@@ -174,6 +179,7 @@ function EmployeeList({ employees }: EmployeeListProps) {
         <EmployeeModal
           employee={selectedEmployee}
           onClose={() => setSelectedEmployee(null)}
+          onUpdate={handleEditEmployee}
         />
       )}
     </div>

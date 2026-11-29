@@ -75,6 +75,12 @@ export default function DashboardPage() {
     });
   };
 
+  const handleEditEmployee = (updated: Employee) => {
+    setEmployeeList((prev) =>
+      prev.map((employee) => (employee.id === updated.id ? updated : employee)),
+    );
+  };
+
   return (
     <div className="flex min-h-screen bg-slate-50">
       <Sidebar />
@@ -98,7 +104,7 @@ export default function DashboardPage() {
 
         <UserProfile user={newUser} />
         <StatCard card={card} />
-        <EmployeeList employees={employeeList} />
+        <EmployeeList employees={employeeList} onUpdate={handleEditEmployee} />
         <StatsOverview cards={cards} />
 
         {isAddOpen && (
