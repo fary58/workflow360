@@ -5,18 +5,19 @@ import type { Employee } from "@/types/user";
 
 interface AddEmployeeProps {
   onClose: () => void;
-  onAdd: (employee: Employee) => void;
+  onAdd: (employee: Omit<Employee, "id">) => void;
 }
 
 function AddEmployee({ onClose, onAdd }: AddEmployeeProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [role, setRole] = useState<Employee["role"]>("Employee");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim()) return;
 
-    onAdd({ name: name.trim(), email: email.trim() } as Employee);
+    onAdd({ name: name.trim(), email: email.trim(), role });
     setEmail("");
     setName("");
     onClose();
@@ -76,6 +77,26 @@ function AddEmployee({ onClose, onAdd }: AddEmployeeProps) {
               placeholder="jane@example.com"
               className="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
             />
+          </div>
+
+          <div>
+            <label
+              htmlFor="employee-role"
+              className="block text-sm font-medium text-gray-700"
+            >
+              Role
+            </label>
+
+            <select
+              id="employee-role"
+              value={role}
+              onChange={(e) => setRole(e.target.value as Employee["role"])}
+              className="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+            >
+              <option value="Employee">Employee</option>
+              <option value="Manager">Manager</option>
+              <option value="Admin">Admin</option>
+            </select>
           </div>
 
           <div className="mt-6 flex justify-end gap-2">

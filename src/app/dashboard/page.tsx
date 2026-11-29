@@ -61,8 +61,18 @@ export default function DashboardPage() {
     useState<Employee[]>(initialEmployees);
   const [isAddOpen, setIsAddOpen] = useState(false);
 
-  const handleAddEmployee = ({ name, email }: Employee) => {
-    console.log(name);
+  const handleAddEmployee = (employeeData: Omit<Employee, "id">) => {
+    setEmployeeList((prev) => {
+      const newId =
+        prev.length > 0 ? Math.max(...prev.map((emp) => emp.id)) + 1 : 1;
+
+      const newEmployee: Employee = {
+        id: newId,
+        ...employeeData,
+      };
+
+      return [...prev, newEmployee];
+    });
   };
 
   return (
