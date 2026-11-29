@@ -81,6 +81,12 @@ export default function DashboardPage() {
     );
   };
 
+const handleDeleteEmployee = (id: number) => {
+  setEmployeeList((prev) =>
+    prev.filter((employee) => employee.id !== id)
+  );
+};
+
   return (
     <div className="flex min-h-screen bg-slate-50">
       <Sidebar />
@@ -104,7 +110,7 @@ export default function DashboardPage() {
 
         <UserProfile user={newUser} />
         <StatCard card={card} />
-        <EmployeeList employees={employeeList} onUpdate={handleEditEmployee} />
+        <EmployeeList employees={employeeList} onUpdate={handleEditEmployee} onDelete ={handleDeleteEmployee} />
         <StatsOverview cards={cards} />
 
         {isAddOpen && (

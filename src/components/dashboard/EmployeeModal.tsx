@@ -7,12 +7,14 @@ interface EmployeeModalProps {
   employee: Employee;
   onClose: () => void;
   onUpdate?: (updated: Employee) => void;
+  onDelete?: (id: number) => void;
 }
 
 export default function EmployeeModal({
   employee,
   onClose,
   onUpdate,
+  onDelete,
 }: EmployeeModalProps) {
   const [edit, setEdit] = useState(false);
   const [name, setName] = useState(employee.name);
@@ -34,12 +36,26 @@ export default function EmployeeModal({
       ...employee,
       name: name.trim(),
       email: email.trim(),
-      role:role,
+      role: role,
     });
     setEdit(false);
     onClose();
   };
 
+  // const handleDelete = () =>{
+  //   console.log("HERE");
+  // }
+
+  const handleDelete = () => {
+    const confirmed = window.confirm(
+      `Are you sure you want to delete ${employee.name}?`,
+    );
+
+    if (!confirmed) return;
+
+    onDelete?.(employee.id);
+    onClose();
+  };
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
@@ -74,23 +90,32 @@ export default function EmployeeModal({
               {employee.email}
             </p>
           </div>
-
-          <div className="mt-6 flex justify-end gap-3">
+          <div className="mt-6 flex items-center justify-between">
             <button
               type="button"
-              onClick={onClose}
-              className="rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-200"
+              onClick={handleDelete}
+              className="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700"
             >
-              Close
+              Delete
             </button>
 
-            <button
-              type="button"
-              onClick={handleStartEdit}
-              className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
-            >
-              Edit
-            </button>
+            <div className="flex gap-3">
+              <button
+                type="button"
+                onClick={onClose}
+                className="rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-200"
+              >
+                Close
+              </button>
+
+              <button
+                type="button"
+                onClick={handleStartEdit}
+                className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+              >
+                Edit
+              </button>
+            </div>
           </div>
         </div>
       ) : (

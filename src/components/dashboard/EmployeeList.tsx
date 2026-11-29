@@ -7,9 +7,10 @@ import EmployeeModal from "./EmployeeModal";
 interface EmployeeListProps {
   employees: Employee[];
   onUpdate: (updated: Employee) => void;
+  onDelete: (id: number) => void;
 }
 
-function EmployeeList({ employees,onUpdate, }: EmployeeListProps) {
+function EmployeeList({ employees, onUpdate, onDelete }: EmployeeListProps) {
   const [search, setSearch] = useState("");
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
   const [role, setRole] = useState<"all" | "admin" | "manager" | "employee">(
@@ -53,9 +54,13 @@ function EmployeeList({ employees,onUpdate, }: EmployeeListProps) {
 
   const currentEmployees = sortedEmployees.slice(firstIndex, lastIndex);
 
-const handleEditEmployee = (updated: Employee) => {
-  onUpdate(updated);
-};
+  const handleEditEmployee = (updated: Employee) => {
+    onUpdate(updated);
+  };
+
+  const handleDeleteEmployee = (id: number) => {
+    onDelete(id);
+  };
 
   return (
     <div className="w-full space-y-4">
@@ -180,6 +185,7 @@ const handleEditEmployee = (updated: Employee) => {
           employee={selectedEmployee}
           onClose={() => setSelectedEmployee(null)}
           onUpdate={handleEditEmployee}
+          onDelete={handleDeleteEmployee}
         />
       )}
     </div>
