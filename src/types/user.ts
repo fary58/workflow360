@@ -20,3 +20,12 @@ export interface StatCard {
 }
 
 
+export interface Attendance {
+  id: number;
+  employeeId: number;
+  employeeName: string;
+  date: string;
+  status: "Present" | "Absent" | "Late";
+  checkIn: string | null;
+  checkOut: string | null;  
+}
