@@ -1,6 +1,6 @@
 import type { Attendance } from "@/types/user";
 
-const initialAttendance: Attendance[] = [
+export const initialAttendance: Attendance[] = [
   {
     id: 1,
     employeeId: 1,

@@ -7,6 +7,7 @@ import EmployeeList from "@/components/dashboard/EmployeeList";
 import StatCard from "@/components/dashboard/StatCard";
 import StatsOverview from "@/components/dashboard/StatsOverview";
 import AddEmployee from "@/components/dashboard/AddEmployee";
+import AttendanceList from "@/components/dashboard/AttendanceList";
 import type { User, Employee, StatCard as StatCardType } from "@/types/user";
 
 const newUser: User = {
@@ -121,6 +122,7 @@ export default function DashboardPage() {
             onAdd={handleAddEmployee}
           />
         )}
+        <AttendanceList/>
       </main>
     </div>
   );
