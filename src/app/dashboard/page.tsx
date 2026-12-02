@@ -9,6 +9,9 @@ import StatsOverview from "@/components/dashboard/StatsOverview";
 import AddEmployee from "@/components/dashboard/AddEmployee";
 import AttendanceList from "@/components/dashboard/AttendanceList";
 import type { User, Employee, StatCard as StatCardType } from "@/types/user";
+import { initialAttendance } from "@/data/attendance";
+import AttendanceSummary from "@/components/dashboard/AttendanceSummary";
+
 
 const newUser: User = {
   id: 1,
@@ -115,6 +118,7 @@ export default function DashboardPage() {
           onDelete={handleDeleteEmployee}
         />
         <StatsOverview cards={cards} />
+        <AttendanceSummary card={initialAttendance} />
 
         {isAddOpen && (
           <AddEmployee
@@ -122,7 +126,7 @@ export default function DashboardPage() {
             onAdd={handleAddEmployee}
           />
         )}
-        <AttendanceList/>
+        <AttendanceList />
       </main>
     </div>
   );
