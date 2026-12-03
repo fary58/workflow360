@@ -1,30 +1,64 @@
 "use client";
+
 import { initialAttendance } from "@/data/attendance";
-import { useState } from "react";
+import { useState,useEffect } from "react";
 
 export default function AttendanceList() {
   const [status, setStatus] = useState<"all" | "Present" | "Late" | "Absent">(
     "all",
   );
-  const filterStatus = initialAttendance.filter((employee) => {
-    if (status === "all") return true;
-    return employee.status === status;
+
+  const [selectedDate, setSelectedDate] = useState<string>("");
+
+  useEffect(() => {
+    setSelectedDate(new Date().toLocaleDateString("en-CA"));
+  }, []);
+
+  // Filter by date and status
+  const filterAttendance = initialAttendance.filter((employee) => {
+    const matchesStatus = status === "all" || employee.status === status;
+
+    const matchesDate = !selectedDate || employee.date === selectedDate;
+
+    return matchesStatus && matchesDate;
   });
 
   return (
     <div className="w-full overflow-x-auto rounded-xl border border-gray-200 bg-white">
-      <select
-        className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm"
-        value={status}
-        onChange={(e) => 
-          setStatus(e.target.value as "all" | "Present" | "Late" | "Absent")}
-        
-      >
-        <option value="all">All Statuses</option>{" "}
-        <option value="Present">Present</option>
-        <option value="Late">Late</option>
-        <option value="Absent">Absent</option>
-      </select>
+      {/* Filters */}
+      <div className="flex flex-wrap items-center gap-3 p-4">
+        {/* Date Picker */}
+        <input
+          type="date"
+          className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm"
+          value={selectedDate}
+          onChange={(e) => setSelectedDate(e.target.value)}
+        />
+
+        {/* Status Filter */}
+        <select
+          className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm"
+          value={status}
+          onChange={(e) =>
+            setStatus(e.target.value as "all" | "Present" | "Late" | "Absent")
+          }
+        >
+          <option value="all">All Statuses</option>
+          <option value="Present">Present</option>
+          <option value="Late">Late</option>
+          <option value="Absent">Absent</option>
+        </select>
+
+        {/* Clear Date */}
+        <button
+          onClick={() => setSelectedDate("")}
+          className="rounded-lg border border-gray-300 px-3 py-2 text-sm hover:bg-gray-50"
+        >
+          All Dates
+        </button>
+      </div>
+
+      {/* Attendance Table */}
       <table className="w-full text-left text-sm">
         <thead className="bg-gray-50 text-xs uppercase text-gray-500">
           <tr>
@@ -37,37 +71,45 @@ export default function AttendanceList() {
         </thead>
 
         <tbody className="divide-y divide-gray-200">
-          {filterStatus.map((attendance) => (
-            <tr key={attendance.id} className="hover:bg-gray-50">
-              <td className="px-4 py-4 font-medium text-gray-900">
-                {attendance.employeeName}
-              </td>
+          {filterAttendance.length > 0 ? (
+            filterAttendance.map((attendance) => (
+              <tr key={attendance.id} className="hover:bg-gray-50">
+                <td className="px-4 py-4 font-medium text-gray-900">
+                  {attendance.employeeName}
+                </td>
 
-              <td className="px-4 py-4 text-gray-600">{attendance.date}</td>
+                <td className="px-4 py-4 text-gray-600">{attendance.date}</td>
 
-              <td className="px-4 py-4">
-                <span
-                  className={`rounded-full px-2.5 py-1 text-xs font-medium ${
-                    attendance.status === "Present"
-                      ? "bg-green-100 text-green-700"
-                      : attendance.status === "Late"
-                        ? "bg-yellow-100 text-yellow-700"
-                        : "bg-red-100 text-red-700"
-                  }`}
-                >
-                  {attendance.status}
-                </span>
-              </td>
+                <td className="px-4 py-4">
+                  <span
+                    className={`rounded-full px-2.5 py-1 text-xs font-medium ${
+                      attendance.status === "Present"
+                        ? "bg-green-100 text-green-700"
+                        : attendance.status === "Late"
+                          ? "bg-yellow-100 text-yellow-700"
+                          : "bg-red-100 text-red-700"
+                    }`}
+                  >
+                    {attendance.status}
+                  </span>
+                </td>
 
-              <td className="px-4 py-4 text-gray-600">
-                {attendance.checkIn ?? "—"}
-              </td>
+                <td className="px-4 py-4 text-gray-600">
+                  {attendance.checkIn ?? "—"}
+                </td>
 
-              <td className="px-4 py-4 text-gray-600">
-                {attendance.checkOut ?? "—"}
+                <td className="px-4 py-4 text-gray-600">
+                  {attendance.checkOut ?? "—"}
+                </td>
+              </tr>
+            ))
+          ) : (
+            <tr>
+              <td colSpan={5} className="px-4 py-8 text-center text-gray-500">
+                No attendance records found.
               </td>
             </tr>
-          ))}
+          )}
         </tbody>
       </table>
     </div>
