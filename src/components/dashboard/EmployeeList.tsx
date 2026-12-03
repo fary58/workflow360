@@ -33,8 +33,7 @@ function EmployeeList({ employees, onUpdate, onDelete }: EmployeeListProps) {
 
   // Filter by role
   const roleFilteredEmployees = filteredEmployees.filter((employee) => {
-    if (role === "all") return true;
-
+     if (role === "all") return true;
     return employee.role.toLowerCase() === role;
   });
 

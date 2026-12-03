@@ -1,11 +1,30 @@
 "use client";
-
-import type { Attendance } from "@/types/user";
 import { initialAttendance } from "@/data/attendance";
+import { useState } from "react";
 
 export default function AttendanceList() {
+  const [status, setStatus] = useState<"all" | "Present" | "Late" | "Absent">(
+    "all",
+  );
+  const filterStatus = initialAttendance.filter((employee) => {
+    if (status === "all") return true;
+    return employee.status === status;
+  });
+
   return (
     <div className="w-full overflow-x-auto rounded-xl border border-gray-200 bg-white">
+      <select
+        className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm"
+        value={status}
+        onChange={(e) => 
+          setStatus(e.target.value as "all" | "Present" | "Late" | "Absent")}
+        
+      >
+        <option value="all">All Statuses</option>{" "}
+        <option value="Present">Present</option>
+        <option value="Late">Late</option>
+        <option value="Absent">Absent</option>
+      </select>
       <table className="w-full text-left text-sm">
         <thead className="bg-gray-50 text-xs uppercase text-gray-500">
           <tr>
@@ -18,7 +37,7 @@ export default function AttendanceList() {
         </thead>
 
         <tbody className="divide-y divide-gray-200">
-          {initialAttendance.map((attendance) => (
+          {filterStatus.map((attendance) => (
             <tr key={attendance.id} className="hover:bg-gray-50">
               <td className="px-4 py-4 font-medium text-gray-900">
                 {attendance.employeeName}
