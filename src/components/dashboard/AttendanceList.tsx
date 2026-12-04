@@ -1,7 +1,7 @@
 "use client";
 
 import { initialAttendance } from "@/data/attendance";
-import { useState,useEffect } from "react";
+import { useState, useEffect } from "react";
 
 export default function AttendanceList() {
   const [status, setStatus] = useState<"all" | "Present" | "Late" | "Absent">(
@@ -10,11 +10,20 @@ export default function AttendanceList() {
 
   const [selectedDate, setSelectedDate] = useState<string>("");
 
-  useEffect(() => {
-    setSelectedDate(new Date().toLocaleDateString("en-CA"));
-  }, []);
+  function getLocalDate() {
+    const today = new Date();
 
-  // Filter by date and status
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+  }
+
+  useEffect(() => {
+  setSelectedDate(getLocalDate());
+}, []);
+
   const filterAttendance = initialAttendance.filter((employee) => {
     const matchesStatus = status === "all" || employee.status === status;
 
@@ -25,9 +34,7 @@ export default function AttendanceList() {
 
   return (
     <div className="w-full overflow-x-auto rounded-xl border border-gray-200 bg-white">
-      {/* Filters */}
       <div className="flex flex-wrap items-center gap-3 p-4">
-        {/* Date Picker */}
         <input
           type="date"
           className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm"
@@ -35,7 +42,6 @@ export default function AttendanceList() {
           onChange={(e) => setSelectedDate(e.target.value)}
         />
 
-        {/* Status Filter */}
         <select
           className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm"
           value={status}
@@ -49,7 +55,6 @@ export default function AttendanceList() {
           <option value="Absent">Absent</option>
         </select>
 
-        {/* Clear Date */}
         <button
           onClick={() => setSelectedDate("")}
           className="rounded-lg border border-gray-300 px-3 py-2 text-sm hover:bg-gray-50"
@@ -58,7 +63,6 @@ export default function AttendanceList() {
         </button>
       </div>
 
-      {/* Attendance Table */}
       <table className="w-full text-left text-sm">
         <thead className="bg-gray-50 text-xs uppercase text-gray-500">
           <tr>
