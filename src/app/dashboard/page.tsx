@@ -11,7 +11,7 @@ import AttendanceList from "@/components/dashboard/AttendanceList";
 import type { User, Employee, StatCard as StatCardType } from "@/types/user";
 import { initialAttendance } from "@/data/attendance";
 import AttendanceSummary from "@/components/dashboard/AttendanceSummary";
-
+import ShiftList from "@/components/dashboard/ShiftList";
 
 const newUser: User = {
   id: 1,
@@ -127,6 +127,7 @@ export default function DashboardPage() {
           />
         )}
         <AttendanceList />
+        <ShiftList />
       </main>
     </div>
   );

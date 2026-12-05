@@ -1,4 +1,3 @@
-
 import type { Shift } from "@/types/user";
 
 export const initialShifts: Shift[] = [
