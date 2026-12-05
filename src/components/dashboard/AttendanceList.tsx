@@ -21,8 +21,8 @@ export default function AttendanceList() {
   }
 
   useEffect(() => {
-  setSelectedDate(getLocalDate());
-}, []);
+    setSelectedDate(getLocalDate());
+  }, []);
 
   const filterAttendance = initialAttendance.filter((employee) => {
     const matchesStatus = status === "all" || employee.status === status;

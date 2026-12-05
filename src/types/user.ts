@@ -9,7 +9,7 @@ export interface User {
 export interface Employee {
   name: string;
   id: number;
-  email:string;
+  email: string;
   role: UserRole;
 }
 
@@ -19,7 +19,6 @@ export interface StatCard {
   description: string;
 }
 
-
 export interface Attendance {
   id: number;
   employeeId: number;
@@ -27,5 +26,15 @@ export interface Attendance {
   date: string;
   status: "Present" | "Absent" | "Late";
   checkIn: string | null;
-  checkOut: string | null;  
+  checkOut: string | null;
+}
+
+export interface Shift {
+  id: number;
+  employeeId: number;
+  employeeName: string;
+  date: string;
+  startTime: string;
+  endTime: string;
+  status: "Scheduled" | "Completed" | "Cancelled";
 }
