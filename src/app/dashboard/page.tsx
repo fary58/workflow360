@@ -126,7 +126,7 @@ export default function DashboardPage() {
             onAdd={handleAddEmployee}
           />
         )}
-        <AttendanceList />
+        {/* <AttendanceList /> */}
         <ShiftList />
       </main>
     </div>

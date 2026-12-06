@@ -1,13 +1,21 @@
 import { initialShifts } from "@/data/shifts";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 export default function ShiftList() {
   const [status, setStatus] = useState<
     "all" | "scheduled" | "completed" | "cancelled"
   >("all");
 
+  const [selectedDate, setSelectedDate] = useState<string>("");
+  useEffect(() => {
+    const currentDate = new Date().toISOString().split("T")[0];
+    setSelectedDate(currentDate);
+  }, []);
+
   const filterShifts = initialShifts.filter((shift) => {
-    if (status === "all") return true;
-    return shift.status.toLocaleLowerCase() === status;
+    const matchDate = !selectedDate || selectedDate === shift.date;
+    const matchStatus =
+      status === "all" || status === shift.status.toLocaleLowerCase();
+    return matchDate && matchStatus;
   });
 
   return (
@@ -26,6 +34,18 @@ export default function ShiftList() {
         <option value="completed">Completed</option>
         <option value="cancelled">Cancelled</option>
       </select>
+      <input
+        className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm"
+        type="date"
+        value={selectedDate}
+        onChange={(e) => setSelectedDate(e.target.value)}
+      ></input>
+      <button
+        onClick={() => setSelectedDate("")}
+        className="rounded-lg border border-gray-300 px-3 py-2 text-sm hover:bg-gray-50"
+      >
+        All Dates
+      </button>
       <table className="w-full text-left text-sm">
         <thead className="bg-gray-50 text-xs uppercase text-gray-500">
           <tr>
