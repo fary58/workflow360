@@ -2,6 +2,7 @@
 
 import { initialShifts } from "@/data/shifts";
 import { useState, useEffect } from "react";
+import { formatTime } from "@/utils/formatTime";
 
 type ShiftStatus = "all" | "scheduled" | "completed" | "cancelled";
 
@@ -85,9 +86,9 @@ export default function ShiftList() {
 
                 <td className="px-4 py-3 text-gray-700">{shift.date}</td>
 
-                <td className="px-4 py-3 text-gray-700">{shift.startTime}</td>
+                <td className="px-4 py-3 text-gray-700">{formatTime(shift.startTime)}</td>
 
-                <td className="px-4 py-3 text-gray-700">{shift.endTime}</td>
+                <td className="px-4 py-3 text-gray-700">{formatTime(shift.endTime)}</td>
 
                 <td className="px-4 py-3 text-gray-700">
                   <span
