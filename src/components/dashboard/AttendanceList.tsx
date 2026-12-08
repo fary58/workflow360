@@ -2,6 +2,7 @@
 
 import { initialAttendance } from "@/data/attendance";
 import { useState, useEffect } from "react";
+import { formatTime } from "@/utils/formatTime";
 
 export default function AttendanceList() {
   const [status, setStatus] = useState<"all" | "Present" | "Late" | "Absent">(
@@ -99,11 +100,15 @@ export default function AttendanceList() {
                 </td>
 
                 <td className="px-4 py-4 text-gray-600">
-                  {attendance.checkIn ?? "—"}
+                  {typeof attendance.checkIn === "string"
+                    ? (formatTime(attendance.checkIn) ?? "—")
+                    : "—"}{" "}
                 </td>
 
                 <td className="px-4 py-4 text-gray-600">
-                  {attendance.checkOut ?? "—"}
+                  {typeof attendance.checkOut === "string"
+                    ? (formatTime(attendance.checkOut) ?? "—")
+                    : "—"}{" "}
                 </td>
               </tr>
             ))
